@@ -3,7 +3,7 @@ dark = "rose-pine"
 light = "rose-pine"
 
 [app]
-overall = { bg = "#0e0e16", fg = "#3d2030" }
+overall = { bg = "#0e0e16" }
 
 
 [mode]
@@ -23,6 +23,21 @@ progress_error  = { fg = "#eb6f92", bg = "#1a1a24" }
 mask = { bg = "#0e0e16" }
 
 [filetype]
+# `rules` REPLACES the flavor's list (yazi 26.9 has no prepend_rules), so the
+# rose-pine rules are repeated below; first match wins.
 rules = [
+	# Hidden (dotfiles / dot-dirs): rose-pine "muted", so they read as secondary
+	{ url = "*/", is = "hidden", fg = "#6e6a86" },
+	{ url = "*",  is = "hidden", fg = "#6e6a86" },
+	# Folders
 	{ url = "*/", fg = "#9ccfd8" },
+	# --- rose-pine flavor rules ---
+	{ mime = "image/*", fg = "#c4a7e7" },
+	{ mime = "{audio,video}/*", fg = "#f6c177" },
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#eb6f92" },
+	{ mime = "application/{pdf,doc,rtf}", fg = "#ebbcba" },
+	{ url = "*", is = "orphan", fg = "#191724", bg = "#eb6f92" },
+	{ url = "*", is = "exec", fg = "#9ccfd8" },
+	{ url = "*", is = "dummy", fg = "#191724", bg = "#eb6f92" },
+	{ url = "*", fg = "#e0def4" },
 ]
