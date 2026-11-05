@@ -216,6 +216,12 @@ vim.api.nvim_create_autocmd("CmdlineChanged", {
   group = augroup("cmdline_autocomplete"),
   pattern = ":",
   callback = function()
+    -- Skip shell-command completion (`:!`, `:r !`, `:'<,'>!`): it scans every
+    -- $PATH dir, and WSL appends ~45 /mnt/c Windows dirs read over 9P. One scan
+    -- takes ~80s and re-fires per keystroke, hanging nvim outright.
+    if vim.fn.getcmdcompltype() == "shellcmd" then
+      return
+    end
     pcall(vim.fn.wildtrigger)
   end,
 })
