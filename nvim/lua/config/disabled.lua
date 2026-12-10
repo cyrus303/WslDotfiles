@@ -33,9 +33,6 @@ map({ "n", "x", "o" }, "g%", "<Nop>")
 map("n", "g'", "<Nop>")
 map("n", "g`", "<Nop>")
 
--- Ex mode — never useful, easy to trigger accidentally
-map("n", "Q", "<Nop>")
-
 -- Suspend to background — easy to accidentally "lose" nvim
 map({ "n", "i" }, "<C-z>", "<Nop>")
 

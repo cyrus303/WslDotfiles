@@ -24,8 +24,13 @@ map("n", "<C-u>", "<C-u>zz", { desc = "Half-page up, center" })
 map("n", "n", "nzzzv", { desc = "Next search result" })
 map("n", "N", "Nzzzv", { desc = "Prev search result" })
 
--- Clear search highlight
-map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear highlight" })
+-- Clear search highlight and any multicursors (0.13). The built-in clear is
+-- CTRL-L, but that is taken by vim-tmux-navigator.
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear highlight and multicursors" })
 
 -- Split windows
 map("n", "<leader>-", "<C-W>s", { desc = "Split Window Below", remap = true })
