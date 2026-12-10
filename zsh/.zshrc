@@ -28,6 +28,8 @@ plugins=(
 source "$ZSH/oh-my-zsh.sh"
 autoload -U +X bashcompinit && bashcompinit
 source /usr/share/bash-completion/completions/az
+# Tab completion for ~/work/bin/* (reads each script's --help, so no upkeep)
+[[ -f ~/work/bin/.completion.zsh ]] && source ~/work/bin/.completion.zsh
 # Powerlevel10k config
 [[ -f ~/.p10k.zsh ]] && source ~/.p10k.zsh
 
